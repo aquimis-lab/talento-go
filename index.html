@@ -8,102 +8,107 @@
 <title>Talento GO! — Panel de talento y ruta de roles · Formación</title>
 <style>
 :root{
-  --bg:#f6f7f8; --surface:#ffffff; --surface-2:#fafbfc;
-  --border:#e2e5e9; --border-strong:#d4d8de;
-  --text:#111827; --text-2:#374151; --muted:#6b7280; --muted-2:#9aa1ad;
+  --bg:#f2f4f7; --surface:#ffffff; --surface-2:#f8f9fb;
+  --border:#dde2e8; --border-strong:#c9d1db;
+  --text:#0f172a; --text-2:#334155; --muted:#64748b; --muted-2:#94a3b8;
   --accent:#1e4a7d; --accent-hover:#173a63; --accent-soft:#eef2f7;
   --green:#2f7a4e; --green-bg:#edf4ef; --amber:#8a6d1a; --amber-bg:#faf6e3; --red:#9e352d; --red-bg:#fbf0ef;
-  --radius:6px; --radius-lg:8px;
-  --shadow:0 1px 2px rgba(16,24,40,.04);
+  --radius:8px; --radius-lg:10px;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.04);
+  --gutter:28px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:13.5px;line-height:1.45;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .num,.kpi-n,.score,td.num,th.num{font-variant-numeric:tabular-nums lining-nums}
 /* LAYOUT */
 .layout{display:flex;min-height:100vh;align-items:stretch}
-.sidebar{width:228px;flex:0 0 228px;background:#10151d;color:#cbd5e1;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;border-right:1px solid #1e2530}
-.brand{padding:18px 16px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
-.brand strong{display:block;color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.01em;line-height:1.3}
-.brand span{display:block;font-size:11.5px;color:#8b96a5;margin-top:3px;line-height:1.4}
-.nav-label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6b7787;padding:14px 16px 6px;font-weight:600}
-.nav{padding:0 8px;display:flex;flex-direction:column;gap:1px}
-.nav button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;color:#aeb9c6;padding:7px 8px;border-radius:6px;font-size:13px;min-height:32px;line-height:1.2}
+.sidebar{width:240px;flex:0 0 240px;background:#0f172a;color:#cbd5e1;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;border-right:1px solid #1e293b}
+.brand{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand strong{display:block;color:#fff;font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.brand span{display:block;font-size:12px;color:#94a3b8;margin-top:4px;line-height:1.4}
+.nav-label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#64748b;padding:16px 18px 7px;font-weight:700}
+.nav{padding:0 10px;display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:0;color:#aeb9c6;padding:8px 10px;border-radius:7px;font-size:13.5px;min-height:36px;line-height:1.2}
 .nav button:hover{background:rgba(255,255,255,.06);color:#e5e7eb}
-.nav button.active{background:rgba(255,255,255,.09);color:#fff;font-weight:550;box-shadow:inset 2px 0 0 var(--accent)}
+.nav button.active{background:#1e4a7d;color:#fff;font-weight:600}
 .nav button .cnt{margin-left:auto;font-size:11px;color:#8b96a5;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:99px;font-variant-numeric:tabular-nums}
 .nav button.active .cnt{color:#dbeafe;background:rgba(255,255,255,.12)}
 .side-foot{margin-top:auto;padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#6b7787;line-height:1.5}
 .main-wrap{flex:1;min-width:0;display:flex;flex-direction:column}
-.topheader{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 20px;height:52px}
-.topheader .crumb{font-size:13px;color:var(--muted);white-space:nowrap}
-.topheader .crumb b{color:var(--text);font-weight:600}
+.topheader{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 var(--gutter);height:56px;box-shadow:0 1px 0 rgba(16,24,40,.02)}
+.topheader .crumb{font-size:13.5px;color:var(--muted);white-space:nowrap}
+.topheader .crumb b{color:var(--text);font-weight:650}
 .topheader .spacer{flex:1}
-.searchbox{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:0 8px;height:32px;min-width:200px;max-width:300px;flex:1}
+.searchbox{display:flex;align-items:center;gap:7px;background:var(--surface-2);border:1px solid var(--border);border-radius:7px;padding:0 10px;height:36px;min-width:220px;max-width:420px;flex:1}
 .searchbox svg{flex:0 0 14px;opacity:.5}
-.searchbox input{border:0;background:transparent;outline:none;font-size:13px;width:100%;height:100%}
+.searchbox input{border:0;background:transparent;outline:none;font-size:13.5px;width:100%;height:100%}
 .searchbox input::placeholder{color:var(--muted-2)}
-.top-select{height:32px;border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:0 8px;font-size:13px;color:var(--text-2)}
-.main{flex:1;width:100%;max-width:1220px;margin:0 auto;padding:20px 20px 36px}
+.top-select{height:36px;border:1px solid var(--border);background:var(--surface);border-radius:7px;padding:0 10px;font-size:13.5px;color:var(--text-2)}
+.main{flex:1;width:100%;max-width:none;margin:0;padding:22px var(--gutter) 44px}
 .view{display:none}.view.active{display:block}
-.page-head{margin-bottom:16px}
-.page-head h1{font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.25}
-.page-head p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.5;max-width:720px}
-.page-head-flex{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.upd-tools{display:flex;align-items:center;gap:10px;flex:0 0 auto;padding-top:2px}
-.upd-btn{border:1px solid var(--border-strong);background:var(--surface);border-radius:6px;padding:6px 12px;font-size:12.5px;font-weight:550;min-height:32px;color:var(--text-2)}
+.page-head{margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.page-head h1{font-size:21px;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.2}
+.page-head p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.page-head p{white-space:normal}}
+.page-head-flex{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.page-head-flex>div:first-child{min-width:0;flex:1}
+.upd-tools{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.upd-btn{border:1px solid var(--border-strong);background:var(--surface);border-radius:7px;padding:7px 14px;font-size:13px;font-weight:600;min-height:36px;color:var(--text-2)}
 .upd-btn:hover{background:var(--surface-2);color:var(--text)}
-.upd-time{font-size:11.5px;color:var(--muted-2);white-space:nowrap;font-variant-numeric:tabular-nums}
-h2.sec{font-size:13.5px;font-weight:600;margin:20px 0 4px;color:var(--text)}
+.upd-time{font-size:12px;color:var(--muted-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+h2.sec{font-size:15px;font-weight:700;letter-spacing:-.01em;margin:26px 0 4px;color:var(--text)}
 h2.sec:first-child{margin-top:0}
-.sub{color:var(--muted);font-size:12.5px;margin:0 0 12px;line-height:1.55}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px;line-height:1.45}
 /* KPI STRIP */
 .kpi-strip{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
-.kpi-cell{padding:14px 14px 12px;border-right:1px solid var(--border)}
+.kpi-cell{padding:16px 18px 14px;border-right:1px solid var(--border)}
 .kpi-cell:last-child{border-right:0}
-.kpi-n{font-size:20px;font-weight:600;line-height:1;letter-spacing:-.02em}
-.kpi-l{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.35}
-.kpi-d{font-size:11px;margin-top:6px;color:var(--muted-2)}
+.kpi-n{font-size:26px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.kpi-l{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35;font-weight:550}
+.kpi-d{font-size:11.5px;margin-top:5px;color:var(--muted-2)}
 .kpi-d strong{font-weight:600}
 .kpi-d.g{color:var(--green)} .kpi-d.a{color:var(--amber)} .kpi-d.r{color:var(--red)}
 @media(max-width:900px){.kpi-strip{grid-template-columns:repeat(3,1fr)}.kpi-cell{border-bottom:1px solid var(--border)}}
 @media(max-width:520px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
 /* DASHBOARD TOP / RING */
-.dash-top{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
-.ring-block{display:flex;align-items:center;gap:16px}
-.ring-wrap{position:relative;width:124px;height:124px;flex:0 0 124px}
-.ring-wrap svg{display:block}
+.dash-top{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.ring-block{display:flex;align-items:center;gap:16px;min-width:0}
+.ring-wrap{position:relative;width:108px;height:108px;flex:0 0 108px}
+.ring-wrap svg{display:block;width:108px;height:108px}
 .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ring-center b{font-size:24px;font-weight:650;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.ring-center b{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
 .ring-center span{font-size:10.5px;color:var(--muted);margin-top:3px}
-.ring-meta b{font-size:13px;font-weight:600;display:block}
-.ring-meta span{font-size:12px;color:var(--muted);line-height:1.5;display:block;max-width:230px;margin-top:2px}
-.gstats{display:flex;gap:0;flex:1;min-width:260px}
-.gstat{flex:1;padding:4px 18px;border-left:1px solid var(--border)}
-.gstat:first-child{border-left:0;padding-left:0}
-.gstat b{font-size:19px;font-weight:600;letter-spacing:-.01em;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
-.gstat span{font-size:12px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
-@media(max-width:760px){.gstats{flex-wrap:wrap}.gstat{flex:1 1 40%;border-left:0;padding:6px 12px 6px 0}}
+.ring-meta b{font-size:13.5px;font-weight:650;display:block;white-space:nowrap}
+.ring-meta span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;max-width:210px;margin-top:3px}
+.gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;min-width:0}
+.gstat{padding:6px 20px;border-left:1px solid var(--border);min-width:0}
+.gstat:first-child{border-left:0}
+.gstat b{font-size:22px;font-weight:700;letter-spacing:-.02em;display:block;line-height:1.1;font-variant-numeric:tabular-nums}
+.gstat span{font-size:12.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
+@media(max-width:900px){.dash-top{grid-template-columns:1fr}.gstats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.gstats{grid-template-columns:1fr 1fr}.gstat{border-left:0;padding:8px 12px 8px 0}.ring-meta span{max-width:none}}
 /* PANELS */
 .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
-.panel-h{padding:12px 14px 10px;border-bottom:1px solid var(--border);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.panel-h h3{margin:0;font-size:13px;font-weight:600}
-.panel-h span{font-size:12px;color:var(--muted)}
-.panel-b{padding:12px 14px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel-h{padding:13px 18px 11px;border-bottom:1px solid var(--border);display:flex;align-items:baseline;justify-content:space-between;gap:12px;background:var(--surface-2);border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.panel-h h3{margin:0;font-size:13.5px;font-weight:650}
+.panel-h span{font-size:12px;color:var(--muted);white-space:nowrap}
+.panel-b{padding:14px 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:860px){.grid2{grid-template-columns:1fr}}
-.text-btn{background:none;border:0;color:var(--accent);font-size:12.5px;font-weight:550;padding:4px 0;margin-top:8px}
+.text-btn{background:none;border:0;color:var(--accent);font-size:13px;font-weight:600;padding:4px 0;margin-top:8px}
 .text-btn:hover{text-decoration:underline}
 /* CHIPS / SEGMENTED */
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chip{border:1px solid var(--border);background:#fff;border-radius:6px;padding:6px 10px;font-size:12.5px;min-height:30px;color:var(--text-2)}
-.chip.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--border-strong);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;min-height:34px;color:var(--text-2);font-weight:550}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:650}
 /* STAGES */
-.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
-.stage{padding:12px 14px;border-right:1px solid var(--border)}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+.stage{padding:14px 16px;border-right:1px solid var(--border)}
 .stage:last-child{border-right:0}
 @media(max-width:700px){.stages{grid-template-columns:1fr 1fr}.stage{border-bottom:1px solid var(--border)}}
 .stage .st-top{display:flex;justify-content:space-between;align-items:center}
@@ -117,10 +122,10 @@ h2.sec:first-child{margin-top:0}
 .stage .thinbar{height:4px;background:#eceef1;border-radius:99px;margin-top:8px;overflow:hidden}
 .stage .thinbar i{display:block;height:100%;background:var(--accent)}
 .stage .nextline{margin-top:8px;font-size:11.5px;color:var(--green);line-height:1.4}
-.weights{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6;padding:10px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius)}
+.weights{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.55;padding:11px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius)}
 /* PERSON ROWS */
 .list-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
-.person-row{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eef0f2;padding:8px 12px;min-height:48px}
+.person-row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eef0f2;padding:9px 16px;min-height:50px}
 .person-row:last-child{border-bottom:0}
 .person-row:hover{background:#f8fafc}
 .avatar{width:28px;height:28px;border-radius:50%;background:#e6e9ed;color:#374151;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:11px;flex:0 0 28px;letter-spacing:.02em}
@@ -143,7 +148,7 @@ h2.sec:first-child{margin-top:0}
 .boxwrap{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px}
 .y-label{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em}
 .boxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.cell{border-radius:var(--radius);padding:10px 11px;min-height:150px;cursor:pointer;border:1px solid var(--border);text-align:left;width:100%;min-width:0;background:#fff;display:flex;flex-direction:column}
+.cell{border-radius:var(--radius);padding:12px 13px;min-height:132px;cursor:pointer;border:1px solid var(--border);text-align:left;width:100%;min-width:0;background:#fff;display:flex;flex-direction:column}
 .cell:hover{border-color:var(--border-strong)}
 .cell-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .cell-top b{flex:1 1 auto;min-width:0}
@@ -158,16 +163,16 @@ h2.sec:first-child{margin-top:0}
 .cell.tone-high{background:#f2f7f3} .cell.tone-mid{background:#fdfcf7} .cell.tone-low{background:#fdf6f5}
 .cell.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .x-label{text-align:center;font-size:11px;font-weight:600;color:var(--muted);margin-top:6px;letter-spacing:.04em}
-.note-box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;font-size:12.5px;line-height:1.6;margin-top:12px;color:var(--text-2)}
+.note-box{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:11px 14px;font-size:13px;line-height:1.55;margin-top:14px;color:var(--text-2)}
 .note-box b{font-weight:600}
 /* TABLE */
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
-.tools select{height:32px;padding:0 8px;border:1px solid var(--border);border-radius:6px;background:#fff;font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.tools select{height:36px;padding:0 10px;border:1px solid var(--border);border-radius:7px;background:#fff;font-size:13.5px}
 .tablewrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
-th{text-align:left;background:var(--surface-2);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th{text-align:left;background:var(--surface-2);color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:10px 16px;border-bottom:1px solid var(--border);white-space:nowrap}
 th.num,td.num{text-align:right}
-td{padding:8px 12px;border-bottom:1px solid #eef0f2;vertical-align:middle}
+td{padding:10px 16px;border-bottom:1px solid #eef0f2;vertical-align:middle}
 tbody tr:last-child td{border-bottom:0}
 tr[data-id]{cursor:pointer} tr[data-id]:hover td{background:#f8fafc}
 .dot-s{width:7px;height:7px;border-radius:50%;display:inline-block;vertical-align:1px;margin-right:6px}
@@ -177,7 +182,7 @@ tr[data-id]{cursor:pointer} tr[data-id]:hover td{background:#f8fafc}
 .advbar i{display:block;height:100%;background:var(--accent)}
 .advcell span{font-variant-numeric:tabular-nums;font-weight:550}
 /* ALERTS */
-.alert{display:flex;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:10px 12px;margin-bottom:6px;align-items:flex-start;box-shadow:var(--shadow)}
+.alert{display:flex;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 16px;margin-bottom:8px;align-items:flex-start;box-shadow:var(--shadow)}
 .alert .sev{width:3px;align-self:stretch;border-radius:99px;flex:0 0 3px;background:#d1d5db}
 .alert.red .sev{background:var(--red)} .alert.amber .sev{background:#c9a227} .alert.grey .sev{background:#9aa1ad}
 .alert b{font-size:13px;font-weight:600;display:block}
@@ -186,7 +191,7 @@ tr[data-id]{cursor:pointer} tr[data-id]:hover td{background:#f8fafc}
 .alert-flat{box-shadow:none;border:0;border-bottom:1px solid #eef0f2;border-radius:0;margin-bottom:0}
 .alert-flat:last-child{border-bottom:0}
 /* REFUERZO */
-.topic-row{width:100%;background:#fff;border:0;border-bottom:1px solid #eef0f2;padding:10px 12px;text-align:left;display:block}
+.topic-row{width:100%;background:#fff;border:0;border-bottom:1px solid #eef0f2;padding:12px 16px;text-align:left;display:block}
 .topic-row:hover{background:#f8fafc}
 .topic-main{display:flex;align-items:center;gap:12px}
 .topic-main .tname{flex:1 1 180px;min-width:0}
@@ -213,21 +218,23 @@ tr[data-id]{cursor:pointer} tr[data-id]:hover td{background:#f8fafc}
 .stage-line{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #eef0f2;font-size:13px;align-items:center}
 .ficha-bar{height:5px;background:#eceef1;border-radius:99px;overflow:hidden;margin:2px 0 12px}
 .ficha-bar i{display:block;height:100%;background:var(--accent)}
-.foot{font-size:11.5px;color:var(--muted-2);line-height:1.6;margin-top:28px;border-top:1px solid var(--border);padding-top:12px}
+.foot{font-size:12px;color:var(--muted-2);line-height:1.5;margin-top:32px;border-top:1px solid var(--border);padding-top:12px}
 .empty{background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--radius-lg);padding:16px;text-align:center;color:var(--muted);font-size:13px}
 .empty-flat{border:0;background:transparent;padding:10px 4px;text-align:left}
-.dist-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #eef0f2;font-size:12.5px}
+.dist-row{display:flex;align-items:flex-start;gap:12px;padding:7px 0;border-bottom:1px solid #eef0f2;font-size:13px}
 .dist-row:last-child{border-bottom:0}
-.dist-row .lbl{flex:0 0 150px;color:var(--text-2)}
+.dist-row .lbl{flex:0 0 168px;color:var(--text-2);font-weight:550}
 .dist-row .barw{flex:1}
 .dist-row .val{flex:0 0 64px;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
 .mobilenav{display:none}
 @media(max-width:860px){
+  :root{--gutter:14px}
   .sidebar{display:none}
   .layout{flex-direction:column}
   .topheader{padding:0 12px;gap:8px;height:auto;min-height:52px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
   .searchbox{min-width:140px}
-  .main{padding:14px 12px 28px}
+  .main{padding:16px 12px 32px}
+  .page-head h1{font-size:19px}
   .mobilenav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
   .mobilenav button{flex:1 1 30%;border:1px solid var(--border);background:#fff;border-radius:6px;padding:7px 4px;font-size:12px;min-height:32px;color:var(--text-2)}
   .mobilenav button.active{background:#111827;color:#fff;font-weight:600;border-color:#111827}
@@ -247,17 +254,18 @@ tr[data-id]{cursor:pointer} tr[data-id]:hover td{background:#f8fafc}
   .ring-block{flex:1 1 100%}
 }
 /* EDX */
-.ec-months{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media(max-width:520px){.ec-months{grid-template-columns:repeat(2,1fr)}}
-.ec-month{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;background:var(--surface)}
+.ec-months{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:900px){.ec-months{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.ec-months{grid-template-columns:1fr}}
+.ec-month{border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;background:var(--surface);box-shadow:var(--shadow)}
 .ec-month b{font-size:13px;font-weight:600;display:block}
 .ec-month .ec-comp{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:4px}
 .ec-month .ec-nota{font-size:12px;color:var(--text-2);margin-top:6px;font-variant-numeric:tabular-nums}
 .ec-month .ec-state{margin-top:8px}
 .ec-ind{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
-.ec-cycles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.ec-cycles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px}
 @media(max-width:640px){.ec-cycles{grid-template-columns:1fr}}
-.ec-cycle{border:1px solid var(--border);border-radius:var(--radius);padding:11px 12px;background:var(--surface);text-align:left;width:100%}
+.ec-cycle{border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;background:var(--surface);text-align:left;width:100%;box-shadow:var(--shadow)}
 .ec-cycle:hover{border-color:var(--border-strong)}
 .ec-cycle.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .ec-cycle .ec-cycle-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -341,7 +349,7 @@ body.auth-ok #accessGate{display:none !important}
         <div class="page-head page-head-flex">
           <div>
             <h1>Panel general</h1>
-            <p>Personal activo de la tabla completa — personas de todos los años, solo de los roles Trabajador Operativo, Líder de Tienda, Administrador Zonal y TOE —, cargado y verificado en Airtable: indicadores, distribución por situación en la ruta, comparación por rol, embudo por etapa, refuerzo y alertas. La fecha de ingreso de cada ficha es su fecha corporativa, el ingreso oficial a la empresa. Las notas se muestran sobre 100, convertidas desde las evaluaciones de la app con la equivalencia oficial (1→20 · 2→40 · 3→60 · 4→80 · 5→100), y cada resultado se calcula con las bandas de su compuerta; el potencial aún no se evalúa. Todo respeta los filtros de rol, formador y búsqueda.</p>
+            <p>1.397 personas activas · Notas sobre 100 · Todos los años, solo los cuatro roles</p>
           </div>
           <div class="upd-tools">
             <span class="upd-time" id="updTime">Actualizado: —</span>
@@ -349,7 +357,7 @@ body.auth-ok #accessGate{display:none !important}
           </div>
         </div>
 
-        <div class="panel" style="margin-bottom:12px"><div class="panel-b dash-top">
+        <div class="panel" style="margin-bottom:16px"><div class="panel-b dash-top" style="padding:18px">
           <div class="ring-block">
             <div class="ring-wrap">
               <svg width="124" height="124" viewBox="0 0 124 124" aria-hidden="true">
@@ -365,37 +373,36 @@ body.auth-ok #accessGate{display:none !important}
 
         <div class="kpi-strip" id="kpis"></div>
 
-        <div class="grid2" style="margin-top:12px">
+        <div class="grid2" style="margin-top:16px">
           <div class="panel"><div class="panel-h"><h3>Distribución por situación</h3><span id="distTotal"></span></div><div class="panel-b" id="distList"></div></div>
           <div class="panel"><div class="panel-h"><h3>Alertas recientes</h3><span id="dashAlertsCount"></span></div><div class="panel-b" style="padding-top:4px;padding-bottom:4px" id="dashAlerts"></div></div>
         </div>
 
         <h2 class="sec">Avance comparado por rol</h2>
-        <p class="sub">Personas, personas con notas, avance promedio de ruta, listos para el siguiente paso y en refuerzo, por rol.</p>
         <div class="tablewrap"><table>
           <thead><tr><th>Rol</th><th class="num">Personas</th><th class="num">Con notas</th><th>Avance prom.</th><th class="num">Listos</th><th class="num">En refuerzo</th><th></th></tr></thead>
           <tbody id="roleTableBody"></tbody>
         </table></div>
 
         <h2 class="sec">Embudo global por etapa</h2>
-        <p class="sub">Para cada etapa de cada ruta: cuántas personas tienen evaluación registrada, cuántas la aprobaron y su tasa de aprobación. Solo las compuertas Día 5, 30, 60 y 80 del Operativo tienen evaluaciones (sobre 100); el resto figura «Sin registros».</p>
+        <p class="sub">Con evaluación, aprobados y tasa por etapa · Solo Día 5 · 30 · 60 · 80 tienen registros</p>
         <div class="tablewrap"><table>
           <thead><tr><th>Rol</th><th>Etapa</th><th class="num">Mín.</th><th class="num">Con evaluación</th><th class="num">Aprobaron</th><th>Tasa de aprobación</th></tr></thead>
           <tbody id="funnelBody"></tbody>
         </table></div>
 
-        <div class="grid2" style="margin-top:12px">
+        <div class="grid2" style="margin-top:16px">
           <div class="panel"><div class="panel-h"><h3>Compuertas con más refuerzo</h3><span>En refuerzo · sobre 100</span></div><div id="topTopics"></div></div>
           <div class="panel"><div class="panel-h"><h3>Parámetros del panel</h3><span>Definición</span></div><div class="panel-b" style="padding-top:6px;padding-bottom:6px">
             <div class="dist-row"><span class="lbl">Avance de ruta</span><span style="flex:1;color:var(--muted)">Etapas superadas (Aprobado o En refuerzo) sobre el total de etapas de la ruta</span></div>
             <div class="dist-row"><span class="lbl">Nota sobre 100</span><span style="flex:1;color:var(--muted)">Evaluaciones de la app (Día 5 · 30 · 60 · 80) convertidas con la equivalencia oficial: 1→20 · 2→40 · 3→60 · 4→80 · 5→100</span></div>
             <div class="dist-row"><span class="lbl">Resultado</span><span style="flex:1;color:var(--muted)">Por bandas de cada compuerta (Día 5 y 30: mín. 70 · Día 60: mín. 80 · Día 80: mín. 85): desde el mínimo, Aprobado · entre el mínimo−10 y el mínimo−1, En refuerzo · menor, No aprobado</span></div>
             <div class="dist-row"><span class="lbl">Validación</span><span style="flex:1;color:var(--muted)">Estado de validación regional de cada evaluación: Validado · Sin validar · Devuelto</span></div>
-            <div class="dist-row"><span class="lbl">Formador</span><span style="flex:1;color:var(--muted)">Para Trabajador Operativo: cobertura del local según la app (D1–D4); el formador de campo atiende en la práctica los primeros 90 días, y quien no calza con un local mapeado figura «sin formador asignado». Para Líder de Tienda y Administrador Zonal: el formador responsable es Jesús Menoscal, sin importar el local</span></div>
+            <div class="dist-row"><span class="lbl">Formador</span><span style="flex:1;color:var(--muted)">Operativo: por local (D1–D4); sin local mapeado, «sin formador asignado». Líder y Zonal: Jesús Menoscal</span></div>
             <div class="dist-row"><span class="lbl">Desempeño</span><span style="flex:1;color:var(--muted)">Solo se calcula para quien tiene notas: promedio sobre 100</span></div>
             <div class="dist-row"><span class="lbl">Potencial</span><span style="flex:1;color:var(--muted)">Sin evaluación registrada: el Mapa 9 Box queda en espera</span></div>
-            <div class="dist-row"><span class="lbl">EDX</span><span style="flex:1;color:var(--muted)">Apartado propio, en ciclos de seis meses (Fundamentos 20% · resto de la malla 80% · mínimo 85 por mes): Ciclo 1 enero–junio 2027 y Ciclo 2 julio–diciembre 2027; al cerrar cada ciclo, su nota general queda en el historial de la persona y el siguiente arranca limpio. El EDX que cierra la ruta (tras Curso y Assessment) es el Ciclo 1; después solo se repite EDX, sin repetir Curso ni Assessment, y quien ya ejerce el rol sin haber hecho esas etapas registra solo EDX. Líderes y Zonales aplican desde enero de 2027 o su ingreso; el Trabajador Operativo accede solo tras aprobar su formación inicial completa, hasta el Día 80</span></div>
-            <div class="dist-row"><span class="lbl">Alcance</span><span style="flex:1;color:var(--muted)">Solo personal activo de la tabla completa, de todos los años (1.397 personas: 1.236 Trabajador Operativo · 130 Líder de Tienda · 31 Administrador Zonal · TOE sin registros, porque el archivo no trae ese cargo), según el archivo maestro verificado en Airtable. La fecha de ingreso mostrada es la fecha corporativa de cada persona</span></div>
+            <div class="dist-row"><span class="lbl">EDX</span><span style="flex:1;color:var(--muted)">Ciclos semestrales · Fundamentos 20% · Malla 80% · Mín. 85 — Ciclo 1 ene–jun 2027 · Ciclo 2 jul–dic 2027. El EDX de ruta es el Ciclo 1; luego solo EDX. Operativo: tras aprobar su formación inicial (Día 80)</span></div>
+            <div class="dist-row"><span class="lbl">Alcance</span><span style="flex:1;color:var(--muted)">1.397 activas, todos los años (1.236 Operativo · 130 Líder · 31 Zonal · TOE 0) · Ingreso = fecha corporativa</span></div>
             <div class="dist-row"><span class="lbl">No aprobados</span><span style="flex:1;color:var(--muted)">Parámetro agregado: personas cuya última evaluación es «No aprobado». Solo cifra, sin lista nominal</span></div>
           </div></div>
         </div>
@@ -403,32 +410,32 @@ body.auth-ok #accessGate{display:none !important}
 
       <!-- RUTA POR ROL -->
       <section class="view" id="v-ruta">
-        <div class="page-head"><h1>Ruta por rol</h1><p>Etapa por etapa: evaluaciones registradas, resultados y personas habilitadas para la etapa siguiente. Las compuertas sin evaluaciones se muestran como «sin registros».</p></div>
+        <div class="page-head"><h1>Ruta por rol</h1><p>Etapas, resultados y habilitados para avanzar, por rol</p></div>
         <div class="chips" id="roleChips"></div>
         <div id="routeHead"></div>
         <div class="stages" id="stages"></div>
         <div class="weights" id="routeWeights"></div>
         <h2 class="sec">Personas en esta ruta</h2>
-        <p class="sub">Selecciona una persona para ver su ficha.</p>
+        <p class="sub">Toca una persona para ver su ficha</p>
         <div class="list-panel" id="routePeople"></div>
       </section>
 
       <!-- EDX -->
       <section class="view" id="v-ec">
-        <div class="page-head"><h1>EDX</h1><p>Apartado propio, separado de la ruta de ascenso: aquí se ve <b>solo el EDX</b> de cada persona activa, organizado en <b>ciclos de seis meses</b> — el curso dura seis meses —: <b>Ciclo 1, enero–junio 2027</b>, y <b>Ciclo 2, julio–diciembre 2027</b>. Al cerrar cada ciclo, su <b>nota general queda guardada en el historial</b> de la ficha de la persona y el siguiente ciclo <b>arranca limpio</b>. El EDX que una persona hace como etapa final de su ruta, después de Curso y Assessment, <b>es su Ciclo 1</b>; de ahí en adelante solo se repite el EDX en esta vista, ciclo tras ciclo: <b>nadie repite Curso ni Assessment</b>. Quien ya tiene el rol pero nunca hizo Curso ni Assessment — personal anterior al sistema — no tiene problema: <b>su registro es solo de EDX</b>, sin etapas previas. Para <b>Líderes y Zonales</b> la obligación corre desde <b>enero de 2027</b> o desde su ingreso si ingresó después, porque su ruta ya trae EDX como etapa o ya ejercen el rol. El <b>Trabajador Operativo es distinto</b>: accede a EDX solo <b>después de aprobar su formación inicial completa</b> (sus etapas y pruebas, hasta el Día 80); mientras tanto su estado aquí es «En formación inicial · EDX al completar su ruta» y su obligación corre desde que completa esa formación — no es una exención por antigüedad, es el orden de su ruta. Notas sobre 100, mínimo 85 por mes, e indicadores calculados solo sobre los meses que le corresponden a cada persona. El EDX arranca en <b>enero de 2027</b>: la estructura está completa, con los ciclos por delante y sin registros todavía. Todo respeta los filtros de rol, formador y búsqueda.</p></div>
+        <div class="page-head"><h1>EDX</h1><p>Ciclos semestrales desde enero de 2027 · Mínimo 85 · Fundamentos 20% · Malla 80%</p></div>
 
         <div class="kpi-strip" id="ecKpis"></div>
 
-        <div class="grid2" style="margin-top:12px">
+        <div class="grid2" style="margin-top:16px">
           <div class="panel"><div class="panel-h"><h3>Nota del mes — cómo se compone</h3><span>EDX mensual · sobre 100</span></div><div class="panel-b" style="padding-top:6px;padding-bottom:6px">
             <div class="dist-row"><span class="lbl">Fundamentos</span><span style="flex:1;color:var(--muted)">20% de la nota del mes</span></div>
             <div class="dist-row"><span class="lbl">Resto de la malla</span><span style="flex:1;color:var(--muted)">80% de la nota del mes</span></div>
             <div class="dist-row"><span class="lbl">Nota del mes</span><span style="flex:1;color:var(--muted)">Suma ponderada sobre 100, contra el mínimo del mes</span></div>
             <div class="dist-row"><span class="lbl">Mínimo mensual</span><span style="flex:1;color:var(--muted)">85 / 100 — desde 85 el mes queda Aprobado; por debajo, no aprobado</span></div>
             <div class="dist-row"><span class="lbl">Acumulado</span><span style="flex:1;color:var(--muted)">Promedio de las notas de los meses que le corresponden a cada persona dentro del ciclo, desde su inicio en ese ciclo</span></div>
-            <div class="dist-row"><span class="lbl">Ciclo</span><span style="flex:1;color:var(--muted)">Cada ciclo dura seis meses: Ciclo 1, enero–junio 2027 · Ciclo 2, julio–diciembre 2027. Al cerrar el ciclo, su nota general queda en el historial de la persona y el siguiente arranca limpio, sin arrastrar notas</span></div>
-            <div class="dist-row"><span class="lbl">EDX de ruta = Ciclo 1</span><span style="flex:1;color:var(--muted)">El EDX que sigue a Curso y Assessment en la ruta es el Ciclo 1 de la persona; después solo se repite EDX por ciclos, sin repetir Curso ni Assessment</span></div>
-            <div class="dist-row"><span class="lbl">Solo EDX</span><span style="flex:1;color:var(--muted)">Quien ya ejerce el rol y nunca hizo Curso ni Assessment registra solo EDX, sin etapas previas: es personal anterior al sistema y no tiene ningún pendiente por eso</span></div>
+            <div class="dist-row"><span class="lbl">Ciclo</span><span style="flex:1;color:var(--muted)">Seis meses — Ciclo 1 ene–jun 2027 · Ciclo 2 jul–dic 2027. Al cerrar, la nota queda en el historial y el siguiente arranca limpio</span></div>
+            <div class="dist-row"><span class="lbl">EDX de ruta = Ciclo 1</span><span style="flex:1;color:var(--muted)">El EDX tras Curso y Assessment es el Ciclo 1; luego solo EDX por ciclos, sin repetir Curso ni Assessment</span></div>
+            <div class="dist-row"><span class="lbl">Solo EDX</span><span style="flex:1;color:var(--muted)">Quien ya ejerce el rol sin Curso ni Assessment registra solo EDX, sin etapas previas ni pendientes</span></div>
           </div></div>
           <div class="panel"><div class="panel-h"><h3>Semáforo para compensaciones</h3><span>Definición del panel</span></div><div class="panel-b" style="padding-top:6px;padding-bottom:6px">
             <div class="dist-row"><span class="lbl"><span class="tag g">Cumple</span></span><span style="flex:1;color:var(--muted)">Todos los meses que le corresponden en el ciclo y ya transcurrieron, aprobados (cada uno ≥ 85)</span></div>
@@ -441,40 +448,40 @@ body.auth-ok #accessGate{display:none !important}
         </div>
 
         <h2 class="sec">Ciclos de seis meses — 2027</h2>
-        <p class="sub">El EDX corre por ciclos: cada ciclo dura seis meses y, al cerrarse, su nota general queda guardada en el historial de cada persona y el ciclo siguiente arranca limpio. Selecciona un ciclo para ver sus meses. El Ciclo 1 es el EDX que cierra la ruta tras Curso y Assessment — o el primer registro, solo de EDX, de quien ya ejerce el rol sin esas etapas —; el Ciclo 2 y los siguientes son solo EDX repetido, sin Curso ni Assessment.</p>
+        <p class="sub">Ciclo 1: ene–jun 2027 · Ciclo 2: jul–dic 2027 · Toca un ciclo para ver sus meses</p>
         <div class="ec-cycles" id="ecCycles"></div>
         <h2 class="sec" id="ecMonthsTitle">Meses del ciclo</h2>
-        <p class="sub">Mes a mes del ciclo seleccionado. Cada mes mostrará Fundamentos (20%), resto de la malla (80%), la nota del mes contra el mínimo 85 y el acumulado del ciclo. Como el EDX aún no arranca, todos los meses están por delante y sin registros. Un mes solo cuenta para las personas cuya obligación ya había empezado en ese mes y dentro de ese ciclo.</p>
+        <p class="sub">Fundamentos 20% · Malla 80% · Mínimo 85 por mes</p>
         <div class="ec-months" id="ecMonths"></div>
-        <div class="note-box"><b>Historial por persona:</b> al cerrar el Ciclo 1 (junio 2027) y el Ciclo 2 (diciembre 2027), la nota general de cada ciclo queda guardada en la ficha de la persona, en su historial de EDX. El ciclo siguiente no hereda notas: arranca limpio y se evalúa por sus propios seis meses.</div>
+        <div class="note-box"><b>Historial:</b> al cerrar cada ciclo, su nota general queda en la ficha de la persona; el siguiente arranca limpio.</div>
 
         <h2 class="sec">Indicadores para compensaciones por rol</h2>
-        <p class="sub">Del ciclo seleccionado: porcentaje de meses aprobados sobre los meses que le corresponden a cada persona y ya transcurrieron en ese ciclo, promedio del ciclo y constancia (meses con registro sobre meses que le corresponden en el ciclo), por rol. Sin meses transcurridos que le correspondan, los indicadores quedan en «—» y el semáforo en «Sin evaluar». Al Operativo en formación inicial no se le calculan indicadores: su obligación aún no corre.</p>
+        <p class="sub">Por rol, sobre los meses que corresponden a cada persona en el ciclo seleccionado</p>
         <div class="tablewrap"><table>
           <thead><tr><th>Rol</th><th class="num">Personas</th><th class="num">Aplican EDX</th><th class="num">En formación inicial</th><th>Inicio de la obligación</th><th class="num">Meses del ciclo</th><th class="num">% meses aprobados</th><th class="num">Promedio del ciclo</th><th class="num">Constancia</th><th>Semáforo</th></tr></thead>
           <tbody id="ecRoleBody"></tbody>
         </table></div>
 
         <h2 class="sec">Personas — EDX</h2>
-        <p class="sub">Cada persona activa con su situación de EDX en el ciclo seleccionado y su historial. Líderes y Zonales aplican desde enero de 2027 o desde su ingreso; el Operativo, solo tras aprobar su formación inicial completa — mientras tanto figura «En formación inicial · EDX al completar su ruta». Selecciona una persona para ver su ficha completa, con su historial de ciclos.</p>
+        <p class="sub">Situación de EDX e historial por persona, en el ciclo seleccionado</p>
         <div class="tools">
           <select id="ecFState" aria-label="Filtrar por estado de EDX"><option value="">Todos los estados de EDX</option><option value="aplica">Aplican EDX</option><option value="formacion">En formación inicial · EDX al completar su ruta (Operativo)</option></select>
           <select id="ecFLocal" aria-label="Filtrar por local"><option value="">Todos los locales</option></select>
           <span style="font-size:12px;color:var(--muted)" id="ecPeopleCount"></span>
         </div>
         <div class="list-panel" id="ecPeople"></div>
-        <div class="note-box"><b>Cómo queda el registro de cada quien:</b> quien viene en ruta hace Curso, Assessment y EDX — ese EDX es su Ciclo 1 — y después solo repite EDX por ciclos, sin volver a Curso ni Assessment. Quien ya ejerce el rol sin haber hecho Curso ni Assessment registra solo EDX, sin etapas previas. El Operativo entra a EDX recién al aprobar su formación inicial completa, hasta el Día 80, y su obligación corre desde ese momento. Su nota se registra una vez y se ve en la ruta y aquí, sin digitarla dos veces; al cerrar cada ciclo, su nota general pasa al historial de la persona y el siguiente ciclo arranca limpio. Y a quien ascienda a otro rol, su historial de EDX lo acompaña: EDX es de la persona, no del puesto.</div>
+        <div class="note-box"><b>Registro:</b> el EDX de ruta es el Ciclo 1; luego solo se repite EDX, sin repetir Curso ni Assessment. Quien ya ejerce el rol registra solo EDX. El historial acompaña a la persona si asciende.</div>
       </section>
 
       <!-- LISTOS -->
       <section class="view" id="v-listos">
-        <div class="page-head"><h1>Listos para el siguiente paso</h1><p>Personas activas cuya última evaluación registrada es «Aprobado» y están habilitadas para avanzar. Agrupadas por destino.</p></div>
+        <div class="page-head"><h1>Listos para el siguiente paso</h1><p>Última evaluación aprobada · Habilitados para avanzar, por destino</p></div>
         <div id="readyList"></div>
       </section>
 
       <!-- MAPA -->
       <section class="view" id="v-mapa">
-        <div class="page-head"><h1>Mapa 9 Box</h1><p>Potencial × Desempeño. Todavía no existe ninguna evaluación de potencial registrada: la matriz conserva su diseño y queda en espera, y todas las personas figuran como «sin evaluación de potencial». El desempeño solo se calcula para las personas con notas, sobre 100.</p></div>
+        <div class="page-head"><h1>Mapa 9 Box</h1><p>Potencial × Desempeño · En espera de la primera evaluación de potencial</p></div>
         <div class="panel" style="padding:14px">
           <div class="boxwrap">
             <div class="y-label">POTENCIAL</div>
@@ -490,7 +497,7 @@ body.auth-ok #accessGate{display:none !important}
 
       <!-- PERSONAS -->
       <section class="view" id="v-personas">
-        <div class="page-head"><h1>Personas</h1><p>Personal activo de la tabla completa, de todos los años: nombre, rol, local, distrito, formador responsable, fecha de ingreso (fecha corporativa) y notas sobre 100. La lista pagina de 50 en 50 y respeta la búsqueda y los filtros de rol y formador.</p></div>
+        <div class="page-head"><h1>Personas</h1><p>1.397 personas activas · Ingreso por fecha corporativa · Notas sobre 100</p></div>
         <div class="tools">
           <select id="fState" aria-label="Filtrar por notas"><option value="">Todas las personas</option><option>Con notas</option><option>Sin notas</option></select>
           <span style="font-size:12px;color:var(--muted)" id="peopleCount"></span>
@@ -500,23 +507,23 @@ body.auth-ok #accessGate{display:none !important}
           <tbody id="ptbody"></tbody>
         </table></div>
         <div class="pager" id="peoplePager"></div>
-        <p class="sub" style="margin-top:10px">Notas sobre 100 de las compuertas Día 5 · 30 · 60 · 80, convertidas desde las evaluaciones de la app con la equivalencia oficial (1→20 · 2→40 · 3→60 · 4→80 · 5→100); el potencial figura «sin evaluación de potencial».</p>
+        <p class="sub" style="margin-top:10px">Notas Día 5 · 30 · 60 · 80 sobre 100 · Potencial: sin evaluación</p>
       </section>
 
       <!-- REFUERZO POR TEMA -->
       <section class="view" id="v-refuerzo">
-        <div class="page-head"><h1>Refuerzo por tema</h1><p>Refuerzo derivado de las evaluaciones reales de la app: personas con resultado «En refuerzo» sobre 100, agrupadas por compuerta. Amplía cada compuerta para ver quiénes están en refuerzo y su estado de validación.</p></div>
+        <div class="page-head"><h1>Refuerzo por tema</h1><p>Personas en refuerzo sobre 100, agrupadas por compuerta</p></div>
         <div class="chips" id="refChips"></div>
         <div id="refContent"></div>
       </section>
 
       <!-- ALERTAS -->
       <section class="view" id="v-alertas">
-        <div class="page-head"><h1>Alertas</h1><p>Señales agregadas del personal activo: validación pendiente, cobertura de notas y rutas sin registros.</p></div>
+        <div class="page-head"><h1>Alertas</h1><p>Validación pendiente, cobertura de notas y rutas sin registros</p></div>
         <div id="alerts"></div>
       </section>
 
-      <p class="foot">Talento GO! · Personal activo de la tabla completa, de todos los años (1.397 personas: 1.236 Trabajador Operativo · 130 Líder de Tienda · 31 Administrador Zonal · TOE sin registros, porque el archivo no trae ese cargo), de las 2.890 personas cargadas y verificadas en Airtable «Malla de Notas» el 21 de diciembre de 2026. Sin cédulas, teléfonos, correos ni direcciones: solo nombre, rol, local, distrito, formador, ingreso y notas. La fecha de ingreso de cada ficha es su fecha corporativa, el ingreso oficial a la empresa. EDX en ciclos de seis meses desde enero de 2027 (Ciclo 1: enero–junio · Ciclo 2: julio–diciembre), con historial por persona al cerrar cada ciclo; Líderes y Zonales desde enero de 2027 o su ingreso, y el Trabajador Operativo tras aprobar su formación inicial completa. Estructura completa, sin registros todavía.</p>
+      <p class="foot">Talento GO! · 1.397 personas activas (1.236 Operativo · 130 Líder · 31 Zonal · TOE 0) · Verificado en Airtable «Malla de Notas» el 21 dic 2026 · EDX desde ene 2027</p>
     </main>
   </div>
 </div>
